@@ -3,6 +3,15 @@
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 
+#ifdef _WIN32
+// Ask laptop drivers to run this program on the discrete GPU.
+extern "C"
+{
+    __declspec(dllexport) unsigned long NvOptimusEnablement = 1;
+    __declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
+}
+#endif
+
 
 int main()
 {
@@ -37,6 +46,7 @@ int main()
     }
 
     std::println("OpenGL {}", reinterpret_cast<const char*>(glGetString(GL_VERSION)));
+    std::println("GPU    {}", reinterpret_cast<const char*>(glGetString(GL_RENDERER)));
 
     while (!glfwWindowShouldClose(window))
     {
